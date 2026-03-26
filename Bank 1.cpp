@@ -8,8 +8,22 @@
 #include"Clients.h"
 using  namespace std;
 const string ClientsFile = "Clients.txt";
+ 
+enum enMinMenueOptions
+{
+	emListClients = 1, emAddNewClient = 2,
+	emDeleteClient = 3, emUpdateClient = 4,
+
+	emFindClient = 5, Transactions = 6,
+	emExit = 7
+};
+enum enTransactionsMenue
+{
+	enDeposit = 1, enWithdraw = 2,
+	enTotalBalances = 3, enMinMenue = 4
+};
 void PrintMinMenue();
-void PrintMinMenue();
+void PrintTransactions();
 string ReadAccountNumber()
 {
 	string n = "";
@@ -25,20 +39,52 @@ void GoBackToMinMenu()
 	system("pause>0");
 	PrintMinMenue();
 }
-enum enMinMenueOptions
+void GoBackToTransactions()
 {
-	emListClients = 1, emAddNewClient = 2,
-	emDeleteClient = 3, emUpdateClient = 4,
-	emFindClient = 5, emExit = 6
-};
+	cout << "\n\nPress any key to go back to Transactions ....\n\n";
+	system("pause>0");
+	PrintTransactions();
+}
+
 short ReadMinMenueOptions()
 {
-	cout << "Choose what do yoy want to do [1..6]";
+	cout << "Choose what do yoy want to do [1..7]";
 	short Choice = 0;
 	cin >> Choice;
 	return Choice;
 }
-
+short ReadTransactionseOptions()
+{
+	cout << "Choose what do yoy want to do [1..4]";
+	short Choice = 0;
+	cin >> Choice;
+	return Choice;
+}
+void ShowDeosit()
+{
+	cout << "\n-------------------------------------------------\n";
+	cout << "\t Deposit ";
+	cout << "\n-------------------------------------------------\n";
+	
+	Clients::Deposit();
+	
+}
+void ShowWithdraw()
+{
+	cout << "\n-------------------------------------------------\n";
+	cout << "\t Withdraw ";
+	cout << "\n-------------------------------------------------\n";
+	
+	Clients::Withdraw();
+	
+}
+void ShowTotalBalances()
+{
+	cout << "\n-------------------------------------------------\n";
+	cout << "\t Total Balances ";
+	cout << "\n-------------------------------------------------\n";
+	Clients::TotalBalance();
+}
 void ShowAddNweClientsScreen()
 {
 	cout << "\n-------------------------------------------------\n";
@@ -100,6 +146,57 @@ void ShowEndScreen()
 
 	cout << "\n-------------------------------------------------\n ";
 }
+
+
+void PrintemTransactions(enTransactionsMenue Tr)
+{
+	vector<Clients::Clients>Vclient;
+	switch (Tr)
+	{
+	  case enTransactionsMenue::enDeposit:
+		  system("cls");
+		  ShowDeosit();
+		  Vclient = Clients::LoadClientDataFromFile(Clients::ClientsFile);
+		  GoBackToTransactions();
+		  break;
+	  case enTransactionsMenue::enWithdraw:
+		  system("cls");
+		  ShowWithdraw();
+		  Vclient = Clients::LoadClientDataFromFile(Clients::ClientsFile);
+		  GoBackToTransactions();
+		  break;
+	  case enTransactionsMenue::enTotalBalances:
+		  system("cls");
+		   Vclient = Clients::LoadClientDataFromFile(Clients::ClientsFile);
+		  ShowTotalBalances();
+		 
+		  GoBackToTransactions();
+		  break;
+	  case enTransactionsMenue::enMinMenue:
+		  system("cls");
+		  PrintMinMenue();
+		  break;
+	}
+
+}
+
+void PrintTransactions()
+{
+	system("cls");
+	cout << "-----------------------------------------------\n"
+		" \n------------------------------------------------\n";
+	cout << " \tTransactions  ";
+	cout << "\n-----------------------------------------------\n"
+		"\n------------------------------------------------\n";
+	cout << " \t [1]Deposit. \n";
+	cout << " \t [2] Withdraw .\n ";
+	cout << " \t [3]Total Balances .\n ";
+	cout << " \t [4] MinMenue.\n ";
+	PrintemTransactions(enTransactionsMenue(ReadTransactionseOptions()));
+	
+}
+
+
 void PrintOperation(enMinMenueOptions em)
 {
 	switch (em)
@@ -139,6 +236,12 @@ void PrintOperation(enMinMenueOptions em)
 			GoBackToMinMenu();
 			break;
 		
+		case enMinMenueOptions::Transactions:
+			system("cls");
+			PrintTransactions();
+			system("cls");
+			PrintTransactions();
+			break;
 		case enMinMenueOptions::emExit:
 		
 			system("cls");
@@ -162,7 +265,8 @@ void PrintMinMenue()
 	cout << " \t [3] Delete Client .\n ";
 	cout << " \t [4] Update Client  Info.\n ";
 	cout << " \t [5] Find  Client .  \n";
-	cout << "  \t [6] Exit .\n ";
+	cout << " \t [6]Transactions .\n";                         
+	cout << " \t [7] Exit .\n ";
 	PrintOperation((enMinMenueOptions)ReadMinMenueOptions());
 }
 int main()
