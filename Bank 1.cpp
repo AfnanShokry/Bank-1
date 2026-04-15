@@ -63,7 +63,7 @@ short ReadTransactionseOptions()
 void ShowDeosit()
 {
 	cout << "\n-------------------------------------------------\n";
-	cout << "\t Deposit ";
+	cout << "\t Deposit  Screen";
 	cout << "\n-------------------------------------------------\n";
 	
 	Clients::Deposit();
@@ -150,24 +150,24 @@ void ShowEndScreen()
 
 void PrintemTransactions(enTransactionsMenue Tr)
 {
-	vector<Clients::Clients>Vclient;
+	
 	switch (Tr)
 	{
 	  case enTransactionsMenue::enDeposit:
 		  system("cls");
 		  ShowDeosit();
-		  Vclient = Clients::LoadClientDataFromFile(Clients::ClientsFile);
+		
 		  GoBackToTransactions();
 		  break;
 	  case enTransactionsMenue::enWithdraw:
 		  system("cls");
 		  ShowWithdraw();
-		  Vclient = Clients::LoadClientDataFromFile(Clients::ClientsFile);
+		 
 		  GoBackToTransactions();
 		  break;
 	  case enTransactionsMenue::enTotalBalances:
 		  system("cls");
-		   Vclient = Clients::LoadClientDataFromFile(Clients::ClientsFile);
+		
 		  ShowTotalBalances();
 		 
 		  GoBackToTransactions();
@@ -183,15 +183,17 @@ void PrintemTransactions(enTransactionsMenue Tr)
 void PrintTransactions()
 {
 	system("cls");
-	cout << "-----------------------------------------------\n"
-		" \n------------------------------------------------\n";
+	cout << "-------------------------------------------------\n";
+		
 	cout << " \tTransactions  ";
-	cout << "\n-----------------------------------------------\n"
-		"\n------------------------------------------------\n";
+	cout << "\n-----------------------------------------------\n";
+		
 	cout << " \t [1]Deposit. \n";
 	cout << " \t [2] Withdraw .\n ";
 	cout << " \t [3]Total Balances .\n ";
 	cout << " \t [4] MinMenue.\n ";
+	cout << "\n-----------------------------------------------\n";
+
 	PrintemTransactions(enTransactionsMenue(ReadTransactionseOptions()));
 	
 }
@@ -237,16 +239,15 @@ void PrintOperation(enMinMenueOptions em)
 			break;
 		
 		case enMinMenueOptions::Transactions:
+			
 			system("cls");
 			PrintTransactions();
-			system("cls");
-			PrintTransactions();
-			break;
+			
 		case enMinMenueOptions::emExit:
 		
 			system("cls");
 			ShowEndScreen();
-			GoBackToMinMenu();
+			
 			break;
 
 		
